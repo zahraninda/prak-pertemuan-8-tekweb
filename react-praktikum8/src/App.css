@@ -1,0 +1,482 @@
+.bento-canvas {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(#c7d2fe 1.15px, transparent 1.15px),
+    linear-gradient(155deg, #e0e7ff 0%, #f0f9ff 52%, #f5f3ff 100%);
+  background-size: 20px 20px, 100% 100%;
+  color: #1e1b4b;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.bento-canvas *,
+.bento-canvas *::before,
+.bento-canvas *::after {
+  box-sizing: border-box;
+}
+
+.bento-container {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header Bento Utama */
+.bento-hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 65%, #3730a3 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 24px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 18px 34px -16px rgba(30, 27, 75, 0.45);
+  text-align: left;
+}
+
+.hero-left {
+  max-width: 360px;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(165, 180, 252, 0.2);
+  border: 1px solid rgba(199, 210, 254, 0.3);
+  color: #e0e7ff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.hero-caption {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #c7d2fe;
+}
+
+/* Panel Angka Ringkas */
+.hero-stat-panel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.stat-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 58px;
+}
+
+.stat-num {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.stat-mint {
+  color: #6ee7b7;
+}
+
+.stat-amber {
+  color: #fcd34d;
+}
+
+.stat-label {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #c7d2fe;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Strip Progress */
+.bento-progress-strip {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  padding: 13px 18px;
+  box-shadow: 0 6px 18px -12px rgba(49, 46, 129, 0.25);
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.progress-top strong {
+  color: #312e81;
+}
+
+.progress-rail {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  overflow: hidden;
+}
+
+.progress-bar-active {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4f46e5 0%, #0ea5e9 55%, #10b981 100%);
+  transition: width 0.28s ease;
+}
+
+/* Workspace Card */
+.bento-workspace {
+  background: #f8faff;
+  border: 1px solid #dbeafe;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 14px 30px -18px rgba(30, 27, 75, 0.28);
+  text-align: left;
+}
+
+.workspace-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Form Tambah */
+.bento-form {
+  width: 100%;
+}
+
+.form-inner {
+  display: flex;
+  gap: 10px;
+}
+
+.form-field {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 15px;
+  border-radius: 14px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-field:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+}
+
+.form-field.error {
+  border-color: #e11d48;
+  background: #fff1f2;
+}
+
+.submit-cta {
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 14px;
+  background: #4f46e5;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.submit-cta:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -6px rgba(79, 70, 229, 0.55);
+}
+
+.submit-cta:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+.form-error {
+  margin: 7px 0 0 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #e11d48;
+}
+
+/* Filter Pills */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.filter-caption {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.filter-pills {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pill-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.pill-btn:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+  color: #312e81;
+  transform: translateY(-1.5px);
+}
+
+.pill-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.pill-btn.is-active {
+  background: #312e81;
+  border-color: #312e81;
+  color: #ffffff;
+}
+
+.pill-btn.is-active:hover {
+  background: #1e1b4b;
+  border-color: #1e1b4b;
+  color: #ffffff;
+}
+
+/* Grid Kartu Tugas */
+.bento-task-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.task-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.task-tile:hover {
+  transform: translateY(-1.5px);
+  border-color: #c7d2fe;
+  box-shadow: 0 8px 18px -12px rgba(49, 46, 129, 0.25);
+}
+
+.task-tile.is-done {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+.task-check-area {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.task-cb-hidden {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.task-cb-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  border: 2px solid #94a3b8;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), all 0.15s ease;
+}
+
+.task-check-area:hover .task-cb-box {
+  transform: scale(1.08);
+  border-color: #4f46e5;
+}
+
+.task-cb-hidden:checked + .task-cb-box {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+.task-cb-tick {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.task-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+.task-name.done {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.task-right-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.task-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.task-tag.active {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.task-tag.done {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.task-remove-btn {
+  padding: 5px 11px;
+  border-radius: 10px;
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  color: #e11d48;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.task-remove-btn:hover {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+  transform: translateY(-1.5px);
+}
+
+.task-remove-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Kosong */
+.bento-empty {
+  text-align: center;
+  padding: 38px 18px;
+  border-radius: 18px;
+  border: 1.5px dashed #cbd5e1;
+  background: #ffffff;
+}
+
+.empty-heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.empty-desc {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .bento-hero {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .hero-stat-panel {
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .bento-workspace {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .task-tag {
+    display: none;
+  }
+}
